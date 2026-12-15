@@ -1,0 +1,6 @@
+Invoking command in '/home/ros/tutorial_pkg/build/tutorial_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/ros/tutorial_pkg -DCMAKE_INSTALL_PREFIX=/home/ros/tutorial_pkg/install/tutorial_pkg
+Invoked command in '/home/ros/tutorial_pkg/build/tutorial_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake /home/ros/tutorial_pkg -DCMAKE_INSTALL_PREFIX=/home/ros/tutorial_pkg/install/tutorial_pkg
+Invoking command in '/home/ros/tutorial_pkg/build/tutorial_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/ros/tutorial_pkg/build/tutorial_pkg -- -j12 -l12
+Invoked command in '/home/ros/tutorial_pkg/build/tutorial_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/ros/tutorial_pkg/build/tutorial_pkg -- -j12 -l12
+Invoking command in '/home/ros/tutorial_pkg/build/tutorial_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --install /home/ros/tutorial_pkg/build/tutorial_pkg
+Invoked command in '/home/ros/tutorial_pkg/build/tutorial_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --install /home/ros/tutorial_pkg/build/tutorial_pkg
