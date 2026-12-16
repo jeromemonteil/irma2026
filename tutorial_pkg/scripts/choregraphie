@@ -1,0 +1,62 @@
+#!/usr/bin/python3
+#!/usr/bin/python3
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+
+
+def infiniteTalk():
+    # Initialize ROS node with ROS client
+    rclpy.init()
+    print("test_move :: START.talker")
+    aNode= Node( "infTalker" )
+
+
+    talker= ROSTalker()
+    talker.initializeROSNode( aNode )
+
+    
+    
+    # Start infinite loop
+    rclpy.spin(aNode)
+
+    # Clean everything and switch the light off
+    aNode.destroy_node()
+    rclpy.shutdown()
+
+class ROSTalker:
+
+    def __init__(self):
+        self.i = 0
+
+    def initializeROSNode(self, rosNode):
+        self._publisher= rosNode.create_publisher( Twist, 'multi/cmd_nav', 10 )
+        self._timer = rosNode.create_timer(0.5, self.timer_callback)
+        return self
+
+    def timer_callback(self):
+        velocity = Twist()
+        # Feed Twist velocity values
+
+        if (self.i%5 == 0):
+            velocity.linear.x = 0.4
+        elif (self.i%5 == 1):
+            velocity.linear.x = -0.4
+        elif (self.i%5 == 2):
+            velocity.angular.z = 3.14
+        elif (self.i%5 == 3):
+            velocity.angular.z = -3.14*2
+        else:
+            velocity.angular.z = 3.14
+
+        self.i=self.i+1
+        # Publish 
+        self._publisher.publish(velocity)
+
+
+# Execute the function.
+if __name__ == "__main__":
+    infiniteTalk()
+
+
+

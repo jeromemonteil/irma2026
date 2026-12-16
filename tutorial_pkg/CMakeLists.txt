@@ -5,6 +5,8 @@ project(tutorial_pkg)
 install( PROGRAMS scripts/talker DESTINATION lib/${PROJECT_NAME} )
 install( PROGRAMS scripts/listener DESTINATION lib/${PROJECT_NAME} )
 install( PROGRAMS scripts/test_move DESTINATION lib/${PROJECT_NAME} )
+install( PROGRAMS scripts/choregraphie DESTINATION lib/${PROJECT_NAME} )
+install( PROGRAMS scripts/oneParamNode DESTINATION lib/${PROJECT_NAME} )
 
 
 # Install resource files.

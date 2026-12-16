@@ -36,8 +36,8 @@ class ROSTalker:
     def timer_callback(self):
         velocity = Twist()
         # Feed Twist velocity values
-        velocity.linear.x = 0.1
-    
+        velocity.linear.x = 0.4
+        velocity.angular.z= 1.57
 
         # Publish 
         self._publisher.publish(velocity)
