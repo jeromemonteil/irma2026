@@ -1,0 +1,88 @@
+#!/usr/bin/python3
+
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+
+
+def infiniteTalk():
+    # Initialize ROS node with ROS client
+    rclpy.init()
+    print("test_move :: START.talker")
+    aNode= Node( "infTalker" )
+
+
+    talker= ROSTalker()
+    talker.initializeROSNode( aNode )
+
+    
+    
+    # Start infinite loop
+    rclpy.spin(aNode)
+
+    # Clean everything and switch the light off
+    aNode.destroy_node()
+    rclpy.shutdown()
+
+class ROSTalker:
+
+    def __init__(self):
+        self.i = 0
+
+    def initializeROSNode(self, rosNode):
+        self._publisher= rosNode.create_publisher( Twist, 'multi/cmd_nav', 10 )
+        self._timer = rosNode.create_timer(1, self.timer_callback)
+        return self
+
+    def timer_callback(self):
+        velocity = Twist()
+        rosNode= Node( "Mouvement" )
+
+
+        rosNode.declare_parameter( 'rot', 3.14 )
+        rot = rosNode.get_parameter( 'rot' ).value
+
+        # Feed Twist velocity values
+
+        if (self.i%5 == 0):
+            velocity.linear.x = 0.3
+        elif (self.i%5 == 1):
+            velocity.linear.x = -0.3
+        elif (self.i%5 == 2):
+            velocity.angular.z = rot/2
+        elif (self.i%5 == 3):
+            velocity.angular.z = -rot
+        else:
+            velocity.angular.z = rot/2
+
+        self.i=self.i+1
+        # Publish 
+        self._publisher.publish(velocity)
+
+        x_lin = velocity.linear.x
+        z_ang = velocity.angular.z
+
+
+
+        rosNode.declare_parameter( 'x_lin',velocity.linear.x)
+        rosNode.declare_parameter( 'z_ang',velocity.angular.z)
+
+        aProgramVariable_lin= rosNode.get_parameter( 'x_lin' ).value
+        aProgramVariable_ang= rosNode.get_parameter( 'z_ang').value
+
+        
+
+        print( f"> Parameter linear value: {aProgramVariable_lin}" )
+        print( f"> Parameter angular value: {aProgramVariable_ang}" )
+
+        print( f"> Distance: {aProgramVariable_lin} meter" )
+        print( f"> Rotation: {aProgramVariable_ang / 3.14*180 }deg" )
+
+
+# Execute the function.
+if __name__ == "__main__":
+    infiniteTalk()
+
+
+## Au bout de plusieurs boucles le robots n'est pas totalement a sa position initiale car un decalage se cree a la fin de
+## chaque mouvements a cause de l'inertie
