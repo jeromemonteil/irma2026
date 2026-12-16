@@ -1,0 +1,31 @@
+#!/usr/bin/python3
+
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import LaserScan
+import math
+
+def scan_callback(scanMsg, info):
+    obstacles = []
+    angle = scanMsg.angle_min
+    print( f"angle:\n{angle}" )
+    for aDistance in scanMsg.ranges :
+        if 0.1 < aDistance and aDistance < 5.0 :
+            aPoint= [
+                math.cos(angle) * aDistance,
+                math.sin(angle) * aDistance
+            ]
+            obstacles.append(aPoint)
+        angle+= scanMsg.angle_increment
+    sample= [ [ round(p[0], 2), round(p[1], 2) ] for p in  obstacles[10:20] ]
+     
+
+
+rclpy.init()
+rosNode= Node('scan_interpreter')
+rosNode.create_subscription( LaserScan, 'scan', scan_callback, 10)
+
+rclpy.spin( rosNode )
+
+rosNode.destroy_node()
+rclpy.shutdown()

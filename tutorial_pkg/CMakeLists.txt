@@ -8,7 +8,8 @@ install( PROGRAMS scripts/test_move DESTINATION lib/${PROJECT_NAME} )
 install( PROGRAMS scripts/choregraphie DESTINATION lib/${PROJECT_NAME} )
 install( PROGRAMS scripts/oneParamNode DESTINATION lib/${PROJECT_NAME} )
 install( PROGRAMS scripts/parametrized_choreography DESTINATION lib/${PROJECT_NAME} )
-
+install( PROGRAMS scripts/scan_echo DESTINATION lib/${PROJECT_NAME} )
+install( PROGRAMS scripts/scan DESTINATION lib/${PROJECT_NAME} )
 
 
 # Install resource files.
